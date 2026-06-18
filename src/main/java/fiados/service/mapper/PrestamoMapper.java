@@ -8,7 +8,7 @@ import org.mapstruct.MappingConstants;
 
 import java.util.List;
 
-@Mapper(componentModel = MappingConstants.ComponentModel.JAKARTA)
+@Mapper(componentModel = "jakarta")
 public interface PrestamoMapper {
     List<PrestamoResponse> toPrestamoResponseList(List<Prestamo> prestamos);
 

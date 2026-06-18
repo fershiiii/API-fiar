@@ -1,13 +1,12 @@
 package fiados.controller;
 
+import fiados.controller.dto.cliente.ClienteRequest;
 import fiados.controller.dto.cliente.ClienteResponse;
 import fiados.service.ClienteService;
 import jakarta.inject.Inject;
-import jakarta.ws.rs.Consumes;
-import jakarta.ws.rs.GET;
-import jakarta.ws.rs.Path;
-import jakarta.ws.rs.Produces;
+import jakarta.ws.rs.*;
 import jakarta.ws.rs.core.MediaType;
+import jakarta.ws.rs.core.Response;
 
 import java.util.List;
 
@@ -25,5 +24,10 @@ public class ClienteController {
     @GET
     public List<ClienteResponse> obtenerClientes(){
         return clienteService.obtenerClientes();
+    }
+
+    @POST
+    public ClienteResponse crearCliente(ClienteRequest clienteRequest){
+        return clienteService.guardarCliente(clienteRequest);
     }
 }
